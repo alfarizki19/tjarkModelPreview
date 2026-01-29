@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three.js Model Switcher</title>
+    <style>
+        body { margin: 0; background-color: #111; overflow: hidden; font-family: sans-serif; }
+        
+        /* Layout Container: Flexbox untuk [Viewer][Menu] */
+        #app-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Area 3D Viewer */
+        #canvas-container {
+            flex-grow: 1; /* Mengisi sisa ruang */
+            position: relative;
+            background-color: #222;
+        }
+
+        /* Area Menu Sidebar */
+        #sidebar {
+            width: 250px;
+            background-color: #333;
+            padding: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: -2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* Styling Tombol */
+        button {
+            padding: 10px;
+            cursor: pointer;
+            background: #444;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        button:hover { background: #666; }
+
+        #loading {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            pointer-events: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <div id="canvas-container">
+            <div id="loading">Loading...</div>
+            </div>
+
+        <div id="sidebar">
+            <h3>Pilih Model</h3>
+            <button id="btn-sauna">Sauna Building</button>
+            <button id="btn-ofenA">Ofen A</button>
+            <button id="btn-ofenB">Ofen B</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" src="js/loadModel.js"></script>
+</body>
+</html>
