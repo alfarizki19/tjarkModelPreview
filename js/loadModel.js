@@ -12,7 +12,7 @@ scene.background = new THREE.Color(0xffffff);
 const camera = new THREE.PerspectiveCamera(50, canvasContainer.clientWidth / canvasContainer.clientHeight, 0.1, 1000);
 camera.position.set(5, 5, 5);
 
-// 2. Renderer (Append ke container, bukan body langsung)
+// 2. Renderer
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(window.devicePixelRatio);
 renderer.setSize(canvasContainer.clientWidth, canvasContainer.clientHeight);
@@ -25,7 +25,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enableZoom = false; 
 
-// Custom Zoom Logic (tetap sama)
+// Custom Zoom Logic
 renderer.domElement.addEventListener('wheel', (e) => {
     e.preventDefault();
     const sensitivity = 0.05; 
@@ -47,18 +47,16 @@ scene.add(sun);
 // --- LOGIKA GANTI MODEL ---
 
 const loader = new GLTFLoader();
-let currentModel = null; // Variabel untuk menyimpan model yang sedang tampil
+let currentModel = null; 
 
 function switchModel(filename) {
     const loadingEl = document.getElementById('loading');
     loadingEl.style.display = 'block';
     loadingEl.innerText = 'Loading...';
 
-    // 1. Hapus model lama jika ada
+    // 1. Hapus model lama
     if (currentModel) {
         scene.remove(currentModel);
-        
-        // Opsional: Bersihkan memori geometry/material jika perlu (untuk project besar)
         currentModel.traverse((child) => {
             if (child.isMesh) {
                 child.geometry.dispose();
@@ -69,20 +67,17 @@ function switchModel(filename) {
     }
 
     // 2. Load model baru
-    const path = `model/${filename}`; // Asumsi folder 'model/'
+    const path = `model/${filename}`; 
     
     loader.load(path, (gltf) => {
         currentModel = gltf.scene;
         scene.add(currentModel);
         
-        // Auto-center camera ke model baru
+        // Auto-center camera
         const box = new THREE.Box3().setFromObject(currentModel);
         const center = box.getCenter(new THREE.Vector3());
         controls.target.copy(center);
         
-        // Opsional: Reset posisi kamera agar pas melihat objek baru
-        // camera.position.set(center.x + 5, center.y + 5, center.z + 5);
-
         controls.update();
         loadingEl.style.display = 'none';
     }, 
@@ -98,15 +93,17 @@ function switchModel(filename) {
     });
 }
 
-// --- EVENT LISTENERS TOMBOL ---
-// Kita pasang event click ke tombol HTML
-document.getElementById('btn-sauna').addEventListener('click', () => switchModel('saunaBuilding.glb'));
+// --- EVENT LISTENERS TOMBOL (UPDATED) ---
+// Menyesuaikan dengan ID baru di HTML dan nama file baru
+
+document.getElementById('btn-saunaA').addEventListener('click', () => switchModel('saunaBuilding_TypeA.glb'));
+document.getElementById('btn-saunaB').addEventListener('click', () => switchModel('saunaBuilding_TypeB.glb'));
 document.getElementById('btn-ofenA').addEventListener('click', () => switchModel('ofenA.glb'));
 document.getElementById('btn-ofenB').addEventListener('click', () => switchModel('ofenB.glb'));
 
 // --- INITIAL LOAD ---
-// Load default model saat pertama kali buka
-switchModel('saunaBuilding.glb');
+// Set default awal (misalnya Type A)
+switchModel('saunaBuilding_TypeA.glb');
 
 // --- ANIMATION & RESIZE ---
 function animate() {
@@ -116,7 +113,6 @@ function animate() {
 }
 
 window.addEventListener('resize', () => {
-    // Ukuran sekarang mengikuti container, bukan window full
     const width = canvasContainer.clientWidth;
     const height = canvasContainer.clientHeight;
     
